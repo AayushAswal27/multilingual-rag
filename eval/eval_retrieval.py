@@ -12,11 +12,12 @@ from collections import defaultdict
 from math import comb
 from pathlib import Path
 
+from src.language import detect_language
+from src.rag import cutoff_for
 from src.retriever import Retriever
 
 QUESTIONS = Path(__file__).parent / "questions.jsonl"
 K = 5
-MAX_DISTANCE = 1.6  # same cutoff rag.py uses
 
 
 def chance_of_hit(n_chunks, n_gold, k):
@@ -37,7 +38,8 @@ def main():
     misses = []
 
     for q in questions:
-        refused = not retriever.retrieve_relevant(q["question"], max_distance=MAX_DISTANCE)
+        cutoff = cutoff_for(detect_language(q["question"]))
+        refused = not retriever.retrieve_relevant(q["question"], max_distance=cutoff)
 
         if not q["pages"]:
             stats["off-topic"]["n"] += 1

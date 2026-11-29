@@ -11,6 +11,15 @@ from src.retriever import Retriever, RetrievedChunk
 
 logger = logging.getLogger(__name__)
 
+# Picked on eval/dev_questions.jsonl. Bengali and Tamil questions sit further
+# from the English text, so they keep the looser default.
+CUTOFFS = {"English": 1.17, "Hindi": 1.17}
+DEFAULT_CUTOFF = 1.6
+
+
+def cutoff_for(language: str) -> float:
+    return CUTOFFS.get(language, DEFAULT_CUTOFF)
+
 
 @dataclass
 class RAGResponse:
@@ -28,7 +37,7 @@ class RAGPipeline:
     def __init__(
         self,
         retriever: Optional[Retriever] = None,
-        max_distance: float = 1.6,
+        max_distance: Optional[float] = None,
     ):
         self.retriever = retriever if retriever is not None else Retriever()
         self.llm = get_llm()
@@ -37,9 +46,10 @@ class RAGPipeline:
     def answer(self, question: str) -> RAGResponse:
         """Answer a question using only the indexed documents."""
         language = detect_language(question)
-        chunks = self.retriever.retrieve_relevant(
-            question, max_distance=self.max_distance
-        )
+        max_distance = self.max_distance
+        if max_distance is None:
+            max_distance = cutoff_for(language)
+        chunks = self.retriever.retrieve_relevant(question, max_distance=max_distance)
 
         if not chunks:
             logger.info("No relevant context; returning canned response")
