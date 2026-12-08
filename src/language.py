@@ -2,7 +2,10 @@
 
 import logging
 
-from langdetect import detect, LangDetectException
+from langdetect import DetectorFactory, detect, LangDetectException
+
+# langdetect is random by default; a fixed seed makes it give the same answer every time
+DetectorFactory.seed = 0
 
 logger = logging.getLogger(__name__)
 

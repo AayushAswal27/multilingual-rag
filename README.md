@@ -66,7 +66,7 @@ QUERY (per question)
         │  language.py       →  detect language (Hindi / English / ...)
         │  retriever.py      →  embed query, FAISS L2 search, drop weak matches
         │  prompts.py        →  grounded prompt: context + rules + target language
-        │  llm.py            →  Llama 3.3 70B via Groq, temperature 0
+        │  llm.py            →  openai/gpt-oss-120b via Groq, temperature 0
         ▼
   grounded answer + source citations
 ```
@@ -92,7 +92,7 @@ The orchestration lives in `rag.py`, which ties detection, retrieval, prompting,
 |---|---|---|
 | Embeddings | `paraphrase-multilingual-MiniLM-L12-v2` | 50+ languages, small enough to deploy on free tiers |
 | Vector store | FAISS (`IndexFlatL2`) | Exact search, in-process, no server |
-| LLM | Llama 3.3 70B via Groq | Free API, strong multilingual instruction-following |
+| LLM | openai/gpt-oss-120b via Groq | Free API, strong multilingual instruction-following |
 | Framework | LangChain | Swappable loaders, vector stores, and LLM providers |
 | Language detection | langdetect | Lightweight n-gram classifier, no model download |
 | UI | Streamlit | Fast to build, deploys to Streamlit Cloud |

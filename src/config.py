@@ -15,8 +15,8 @@ VECTORDB_DIR = ROOT_DIR / "vectordb"
 EMBEDDING_MODEL = "paraphrase-multilingual-MiniLM-L12-v2"
 
 # Chunking
-CHUNK_SIZE = 1000
-CHUNK_OVERLAP = 200
+CHUNK_SIZE = 800
+CHUNK_OVERLAP = 150
 
 # Retrieval
 TOP_K = 6
